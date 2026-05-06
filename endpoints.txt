@@ -1,0 +1,33 @@
+Convertir proyecto de aerolinea a endpoints + parámetros
+
+Usuario → API: crearReserva(vueloId, asiento, datosPago)
+API → DB: verificarDisponibilidad(vueloId, asiento)
+DB → API: disponible
+
+API → ServicioPago: procesarPago(datosPago)
+ServicioPago → API: pago aprobado
+
+API → DB: guardarReserva(userId, vueloId, asiento)
+API → Usuario: confirmación
+
+Ejemplo de rellenar
+Body:
+{
+  "flightId": 123,
+  "seat": "12A",
+  "payment": {
+    "method": "card",
+    "amount": 5000
+  }
+}
+
+
+
+Agente → API: cancelarReserva(reservaId)
+
+API → DB: obtenerReserva(reservaId)
+API → ServicioPago: reembolsar(pagoId)
+ServicioPago → API: reembolso exitoso
+
+API → DB: cancelarReserva(reservaId)
+API → Agente: confirmación
